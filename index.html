@@ -1,0 +1,1030 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width" />
+  <title>Fb Clone</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #f0f2f5;
+    }
+
+    .global-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 80vh;
+      padding: 20px;
+    }
+
+    .bigger-box {
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .big-box {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 40px;
+    }
+
+    .left-box {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .right-box {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .image-box {
+      color: rgb(8, 102, 255);
+      font-size: 50px;
+      font-weight: 1000;
+      margin-bottom: 10px;
+    }
+
+    .logo-caption {
+      font-size: 24px;
+      font-weight: normal;
+      line-height: 28px;
+    }
+
+    .form-container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, .1), 0 8px 16px rgba(0, 0, 0, .1);
+    }
+
+    .space {
+      margin-bottom: 15px;
+    }
+
+    input {
+      width: 100%;
+      padding: 14px 16px;
+      border: 1px solid #dddfe2;
+      border-radius: 6px;
+      font-size: 17px;
+    }
+
+    .login-button {
+      width: 100%;
+      background-color: #1877f2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .spaceTwo {
+      text-align: center;
+      margin-top: 16px;
+    }
+
+    .adjust-forgot-pw {
+      color: #1877f2;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .line {
+      border-bottom: 1px solid #dadde1;
+      margin: 20px 0;
+    }
+
+    .create-button {
+      background-color: #42b72a;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 14px 16px;
+      font-size: 17px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .bottom-link-box {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 14px;
+    }
+
+    .bottom-link {
+      color: black;
+      font-weight: bold;
+      text-decoration: none;
+    }
+
+    footer {
+      background-color: white;
+      padding: 20px;
+      color: #737373;
+      font-size: 12px;
+    }
+
+    ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .list-items {
+      margin-right: 10px;
+      margin-bottom: 5px;
+    }
+
+    .list-items a {
+      color: #737373;
+      text-decoration: none;
+    }
+
+    .plus-button {
+      background: none;
+      border: none;
+      color: #737373;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .line-2 {
+      border-bottom: 1px solid #dddfe2;
+      margin: 10px 0;
+    }
+
+    .fb-clone {
+      margin-top: 20px;
+    }
+
+    .fb-clone p {
+      margin-bottom: 10px;
+    }
+
+    .fb-clone-link {
+      color: #737373;
+      text-decoration: none;
+    }
+
+    /* Dashboard Styles */
+    .dashboard-container {
+      max-width: 700px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .user-info {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #e4e6eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .user-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logout-btn {
+      background-color: #e4e6eb;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .create-post {
+      background-color: white;
+      padding: 15px;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      margin-bottom: 20px;
+    }
+
+    .post-input {
+      width: 100%;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      resize: none;
+      border-bottom: 1px solid #e4e6eb;
+      margin-bottom: 10px;
+    }
+
+    .post-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .post-btn {
+      background-color: #1877f2;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .image-upload-btn {
+      background: none;
+      border: none;
+      color: #65676b;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .posts-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .post {
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+      padding: 15px;
+    }
+
+    .post__header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .header__left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header__right {
+      display: flex;
+      gap: 5px;
+    }
+
+    .post__author {
+      font-weight: bold;
+    }
+
+    .post__date {
+      color: #65676b;
+      font-size: 12px;
+    }
+
+    .post__content {
+      margin-bottom: 10px;
+    }
+
+    .post__footer {
+      border-top: 1px solid #e4e6eb;
+      padding-top: 10px;
+    }
+
+    .footer__buttons {
+      display: flex;
+      gap: 15px;
+    }
+
+    .footer__buttons span {
+      color: #65676b;
+      cursor: pointer;
+    }
+
+    .post__comments {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid #e4e6eb;
+    }
+
+    .comment {
+      margin-bottom: 5px;
+      padding: 5px;
+      background-color: #f0f2f5;
+      border-radius: 18px;
+      padding: 8px 12px;
+    }
+
+    .edit-btn, .delete-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .edit-btn {
+      color: #1877f2;
+    }
+
+    .delete-btn {
+      color: #f02849;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .profile-image-upload {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .profile-image-preview {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background-color: #e4e6eb;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .profile-image-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Sign In Page -->
+  <div id="signin" class="global-container">
+    <div class="bigger-box">
+      <div class="big-box">
+        <div class="left-box">
+          <div class="image-box">Handbook</div>
+          <h2 class="logo-caption">
+            Handbook helps you connect and share with the people in your life.
+          </h2>
+        </div>
+        <div class="right-box">
+          <div class="form-container">
+            <form onsubmit="signIn(event)" id="form1">
+              <div class="space">
+                <input type="text" class="email-box" id="given-email" required placeholder="Email address or phone number" />
+              </div>
+              <div style="display: flex">
+                <div class="space">
+                  <input type="password" class="pw-box" required placeholder="Password" id="given-password" />
+                </div>
+                <i class="far fa-eye-slash" id="toggleEyeIcon"
+                  style="cursor: pointer; display: none; margin: 24px -42px"></i>
+              </div>
+              <div class="space">
+                <button type="submit" class="login-button">
+                  <b>Log In</b>
+                </button>
+              </div>
+              <div class="spaceTwo adjustTwo">
+                <a href="#" class="adjust-forgot-pw">Forgotten password?</a>
+              </div>
+              <div class="line"></div>
+              <div>
+                <button type="button" onclick="showSignUp()" class="create-button" id="signup-btn">
+                  <b>Create New Account</b>
+                </button>
+              </div>
+            </form>
+          </div>
+          <div class="bottom-link-box">
+            <a class="bottom-link" href="#"><b>Create a Page</b></a>
+            for a celebrity, band or business.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sign Up Page -->
+  <div id="signup" class="hidden">
+    <div style="font-size: 50px; margin-bottom: 20px; text-align: center; font-weight: 1000; color: rgb(8, 102, 255)">
+      Handbook
+    </div>
+    <div style="height: 100vh; margin: 0; display: flex; justify-content: center; align-items: center;">
+      <div style="background-color: white; width: 400px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 20px; box-sizing: border-box;">
+        <h2 style="text-align: center; margin-bottom: 5px;">Create a new account</h2>
+        <p style="text-align: center; color: #606770; font-size: 14px;">It's quick and easy.</p>
+        <hr style="margin: 10px 0; border: none; border-top: 1px solid #ddd;">
+
+        <form style="display: flex; flex-direction: column;" onsubmit="signUp(event)" id="signup-form">
+          <div style="display: flex; gap: 10px;">
+            <input type="text" placeholder="First name" required id="FirstName" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+            <input type="text" placeholder="Surname" required id="SecondName" style="flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+          </div>
+
+          <!-- Profile Image Upload -->
+          <div class="profile-image-upload">
+            <div class="profile-image-preview" id="profile-preview">
+              <i class="fas fa-user" style="font-size: 30px; color: #8a8d91;"></i>
+            </div>
+            <div>
+              <label for="profile-image" class="image-upload-btn" style="cursor: pointer;">
+                <i class="fas fa-camera"></i> Add Profile Picture
+              </label>
+              <input type="file" id="profile-image" accept="image/*" style="display: none;" onchange="previewProfileImage(event)">
+            </div>
+          </div>
+
+          <label style="display: block; margin-top: 10px; font-size: 12px; color: #606770;">
+            Date of birth (optional)
+          </label>
+
+          <div style="display: flex; gap: 10px;">
+            <!-- Day -->
+            <select id="day" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+              <option value="">Day</option>
+            </select>
+
+            <!-- Month -->
+            <select id="month" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+              <option value="">Month</option>
+            </select>
+
+            <!-- Year -->
+            <select id="year" style="flex: 1; padding: 8px; border: 1px solid #ccc; border-radius: 5px;">
+              <option value="">Year</option>
+            </select>
+          </div>
+
+          <label style="display: block; margin-top: 10px; font-size: 12px; color: #606770;">Gender</label>
+          <div style="display: flex; gap: 10px;">
+            <label style="flex: 1; border: 1px solid #ccc; border-radius: 5px; padding: 8px; display: flex; align-items: center; justify-content: space-between;">
+              Female <input type="radio" name="gender" value="Female">
+            </label>
+            <label style="flex: 1; border: 1px solid #ccc; border-radius: 5px; padding: 8px; display: flex; align-items: center; justify-content: space-between;">
+              Male <input type="radio" name="gender" value="Male">
+            </label>
+            <label style="flex: 1; border: 1px solid #ccc; border-radius: 5px; padding: 8px; display: flex; align-items: center; justify-content: space-between;">
+              Custom <input type="radio" name="gender" value="Custom">
+            </label>
+          </div>
+
+          <input type="text" placeholder="Mobile number or email address" required id="email" style="width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+          <input type="password" placeholder="New password" id="password" required style="width: 100%; margin-top: 10px; padding: 10px; border: 1px solid #ccc; border-radius: 5px;">
+
+          <p style="font-size: 11px; color: #606770; margin-top: 10px; line-height: 1.4;">
+            People who use our service may have uploaded your contact information to Facebook. 
+            <a href="#" style="color: #385898; text-decoration: none;">Learn more.</a>
+          </p>
+          <p style="font-size: 11px; color: #606770; margin-top: 10px; line-height: 1.4;">
+            By clicking Sign Up, you agree to our 
+            <a href="#" style="color: #385898; text-decoration: none;">Terms</a>, 
+            <a href="#" style="color: #385898; text-decoration: none;">Privacy Policy</a> and 
+            <a href="#" style="color: #385898; text-decoration: none;">Cookies Policy</a>. 
+            You may receive SMS notifications from us and can opt out at any time.
+          </p>
+
+          <button type="submit" style="width: 100%; background-color: #00a400; color: white; font-weight: bold; border: none; border-radius: 6px; padding: 10px; font-size: 16px; margin-top: 10px; cursor: pointer;">
+            Sign Up
+          </button>
+
+          <p onclick="showSignIn()" style="text-align: center; color: #1877f2; font-size: 14px; margin-top: 15px; cursor: pointer;">
+            Already have an account?
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Page -->
+  <div id="dashboard" class="hidden">
+    <div class="dashboard-container">
+      <div class="dashboard-header">
+        <div class="user-info">
+          <div class="user-avatar" id="dashboard-avatar">
+            <i class="fas fa-user" style="font-size: 20px; color: #8a8d91;"></i>
+          </div>
+          <div>
+            <div id="currentUserName">User Name</div>
+            <div style="font-size: 12px; color: #65676b;">Welcome to Handbook</div>
+          </div>
+        </div>
+        <button class="logout-btn" onclick="logout()">Log Out</button>
+      </div>
+
+      <div class="create-post">
+        <textarea class="post-input" id="post-input" placeholder="What's on your mind?"></textarea>
+        <div class="post-actions">
+          <button class="image-upload-btn" onclick="document.getElementById('post-image').click()">
+            <i class="fas fa-image"></i> Photo
+          </button>
+          <input type="file" id="post-image" accept="image/*" style="display: none;">
+          <button class="post-btn" onclick="createPost()">Post</button>
+        </div>
+      </div>
+
+      <div class="posts-container" id="posts-container">
+        <!-- Posts will be rendered here -->
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div>
+      <ul>
+        <li class="list-items">English (UK)</li>
+        <li class="list-items">
+          <a class="list-items" href="#">中文(简体)</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Bahasa Indonesia</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">日本語</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">ภาษาไทย</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Tiếng Việt</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">한국어</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Español</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Português (Brasil)</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Français (France)</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Deutsch</a>
+        </li>
+        <button type="button" class="plus-button">+</button>
+      </ul>
+      <div class="line-2 reduce-margin"></div>
+      <ul>
+        <li class="list-items">
+          <a class="list-items" href="#">Messenger</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Fb Lite</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">Watch</a></li>
+        <li class="list-items">
+          <a class="list-items" href="#">People</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">Pages</a></li>
+        <li class="list-items">
+          <a class="list-items" href="#">Page Categories</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Places</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">Games</a></li>
+        <li class="list-items">
+          <a class="list-items" href="#">Locations</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Marketplace</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Fb Pay</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Groups</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">Jobs</a></li>
+        <li class="list-items">
+          <a class="list-items" href="#">Occulus</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Portal</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Instagram</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">Local</a></li>
+        <li class="list-items">
+          <a class="list-items" href="#">Fundraisers</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Services</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Spark AR</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Shops</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Voting Information Centre</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">About</a></li>
+        <li class="list-items">
+          <a class="list-items" href="#">Create ad</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Create Page</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Developers</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Careers</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Privacy</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">Cookies</a>
+        </li>
+        <li class="list-items">
+          <a class="list-items" href="#">AdChoices</a>
+        </li>
+        <li class="list-items"><a class="list-items" href="#">Terms</a></li>
+        <li class="list-items"><a class="list-items" href="#">Help</a></li>
+      </ul>
+      <div class="fb-clone">
+        <p>
+          Disclaimer: This web page is a personal portfolio project. Hence,
+          please kindly do not enter any of your credentials here. We will
+          not be liable for any losses or damages arising from such an
+          action.
+        </p>
+        <a class="fb-clone-link" href="https://github.com/melvincwng/facebook-clone" target="_blank"
+          rel="noopener noreferrer">handbook © 2025</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize date dropdowns
+    function initializeDateDropdowns() {
+      const daySelect = document.getElementById('day');
+      const monthSelect = document.getElementById('month');
+      const yearSelect = document.getElementById('year');
+      
+      // Add days
+      for (let i = 1; i <= 31; i++) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        daySelect.appendChild(option);
+      }
+      
+      // Add months
+      const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      months.forEach((month, index) => {
+        const option = document.createElement('option');
+        option.value = index + 1;
+        option.textContent = month;
+        monthSelect.appendChild(option);
+      });
+      
+      // Add years
+      const currentYear = new Date().getFullYear();
+      for (let i = currentYear; i >= currentYear - 100; i--) {
+        const option = document.createElement('option');
+        option.value = i;
+        option.textContent = i;
+        yearSelect.appendChild(option);
+      }
+    }
+    
+    // Profile image preview
+    function previewProfileImage(event) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const preview = document.getElementById('profile-preview');
+          preview.innerHTML = `<img src="${e.target.result}" alt="Profile Preview">`;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+    
+    // Show sign up page
+    function showSignUp() {
+      document.getElementById('signin').classList.add('hidden');
+      document.getElementById('signup').classList.remove('hidden');
+      initializeDateDropdowns();
+    }
+    
+    // Show sign in page
+    function showSignIn() {
+      document.getElementById('signup').classList.add('hidden');
+      document.getElementById('signin').classList.remove('hidden');
+    }
+    
+    // Show dashboard
+    function showDashboard() {
+      document.getElementById('signin').classList.add('hidden');
+      document.getElementById('signup').classList.add('hidden');
+      document.getElementById('dashboard').classList.remove('hidden');
+      
+      // Load current user data
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (currentUser) {
+        document.getElementById("currentUserName").textContent = currentUser.FirstName + " " + currentUser.SecondName;
+        
+        // Update profile image in dashboard
+        const dashboardAvatar = document.getElementById("dashboard-avatar");
+        if (currentUser.ProfileImage) {
+          dashboardAvatar.innerHTML = `<img src="${currentUser.ProfileImage}" alt="Profile Image">`;
+        } else {
+          dashboardAvatar.innerHTML = `<i class="fas fa-user" style="font-size: 20px; color: #8a8d91;"></i>`;
+        }
+      }
+      
+      renderPosts();
+    }
+    
+    // Sign up function
+    function signUp(event) {
+      event.preventDefault();
+      
+      const firstName = document.getElementById('FirstName').value;
+      const secondName = document.getElementById('SecondName').value;
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      
+      // Get profile image
+      const profileImageInput = document.getElementById('profile-image');
+      let profileImage = null;
+      
+      if (profileImageInput.files.length > 0) {
+        const file = profileImageInput.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          profileImage = e.target.result;
+          saveUserData(firstName, secondName, email, password, profileImage);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        saveUserData(firstName, secondName, email, password, null);
+      }
+    }
+    
+    function saveUserData(firstName, secondName, email, password, profileImage) {
+      // Create user object
+      const user = {
+        FirstName: firstName,
+        SecondName: secondName,
+        Email: email,
+        Password: password,
+        ProfileImage: profileImage
+      };
+      
+      // Save to localStorage
+      localStorage.setItem('currentUser', JSON.stringify(user));
+      
+      // Show success message and redirect to dashboard
+      alert('Account created successfully!');
+      showDashboard();
+    }
+    
+    // Sign in function - FIXED: Now uses actual user data
+    function signIn(event) {
+      event.preventDefault();
+      
+      const email = document.getElementById('given-email').value;
+      const password = document.getElementById('given-password').value;
+      
+      // For demo purposes, we'll check if it's the demo account
+      // In a real app, you would verify against stored user data
+      if (email && password) {
+        // Check if we have a stored user
+        const storedUser = JSON.parse(localStorage.getItem('currentUser'));
+        
+        if (storedUser) {
+          // Use the stored user data
+          showDashboard();
+        } else {
+          // Create a demo user with the entered email
+          const demoUser = {
+            FirstName: email.split('@')[0], // Use part of email as first name
+            SecondName: "User",
+            Email: email,
+            ProfileImage: null
+          };
+          
+          localStorage.setItem('currentUser', JSON.stringify(demoUser));
+          showDashboard();
+        }
+      } else {
+        alert("Please enter email and password");
+      }
+    }
+    
+    // Logout function
+    function logout() {
+      localStorage.removeItem('currentUser');
+      document.getElementById('dashboard').classList.add('hidden');
+      document.getElementById('signin').classList.remove('hidden');
+      
+      // Clear form fields
+      document.getElementById('given-email').value = '';
+      document.getElementById('given-password').value = '';
+    }
+    
+    // Check if user is already logged in
+    window.onload = function() {
+      const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+      if (currentUser) {
+        showDashboard();
+      } else {
+        document.getElementById('signin').classList.remove('hidden');
+      }
+    };
+    
+    // Dashboard functionality
+    // Load posts from localStorage
+    var posts = JSON.parse(localStorage.getItem("posts")) || [];
+    
+    function renderPosts() {
+      const container = document.getElementById("posts-container");
+      container.innerHTML = "";
+      
+      if (posts.length === 0) {
+        container.innerHTML = '<div class="post" style="text-align: center; padding: 20px;">No posts yet. Create your first post!</div>';
+        return;
+      }
+      
+      posts.forEach((post, index) => {
+        const postDiv = document.createElement("div");
+        postDiv.classList.add("post");
+    
+        // Generate comments HTML
+        let commentsHTML = "";
+        if (post.comments && post.comments.length > 0) {
+          commentsHTML = '<div class="post__comments">';
+          post.comments.forEach((cmt) => {
+            commentsHTML += `<div class="comment"><strong>${cmt.user}</strong>: ${cmt.text}</div>`;
+          });
+          commentsHTML += "</div>";
+        }
+    
+        postDiv.innerHTML = `
+          <div class="post__header header">
+            <div class="header__left">
+              <div class="user-avatar">
+                ${post.userAvatar ? `<img src="${post.userAvatar}" alt="User Avatar">` : '<i class="fas fa-user"></i>'}
+              </div>
+              <div class="post__author author">
+                <span class="author__name">${post.user}</span>
+              </div>
+              <span class="post__date">${post.date}</span>
+            </div>
+            <div class="header__right">
+              <button onclick="editPost(${index})" class="post-btn edit-btn">✏️ Edit</button>
+              <button onclick="deletePost(${index})" class="post-btn delete-btn">🗑️ Delete</button>
+            </div>
+          </div>
+          <div class="post__content content">
+            <p class="content__paragraph">${post.text}</p>
+            ${post.image ? `<img src="${post.image}" style="max-width: 100%; border-radius: 8px; margin-top: 10px;" alt="Post Image">` : ''}
+          </div>
+          <div class="post__footer footer">
+            <div class="footer__buttons buttons">
+              <span onclick="likePost(${index})">❤️ Like (<span id="like-count-${index}">${post.likes || 0}</span>)</span>
+              <span onclick="commentPost(${index})">💬 Comment</span>
+            </div>
+          </div>
+          ${commentsHTML}
+        `;
+        container.appendChild(postDiv);
+      });
+    }
+    
+    function createPost() {
+      const text = document.getElementById("post-input").value;
+      if (!text) return alert("Write something first!");
+      
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (!currentUser) {
+        alert("Please log in first");
+        return;
+      }
+      
+      const postImageInput = document.getElementById('post-image');
+      let postImage = null;
+      
+      if (postImageInput.files.length > 0) {
+        const file = postImageInput.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          postImage = e.target.result;
+          savePost(text, postImage, currentUser);
+        };
+        reader.readAsDataURL(file);
+      } else {
+        savePost(text, null, currentUser);
+      }
+    }
+    
+    function savePost(text, postImage, currentUser) {
+      const newPost = {
+        user: currentUser.FirstName + " " + currentUser.SecondName,
+        userAvatar: currentUser.ProfileImage,
+        text: text,
+        image: postImage,
+        date: new Date().toLocaleString(),
+        likes: 0,
+        comments: []
+      };
+      
+      posts.unshift(newPost);
+      localStorage.setItem("posts", JSON.stringify(posts));
+      document.getElementById("post-input").value = "";
+      document.getElementById("post-image").value = "";
+      renderPosts();
+    }
+    
+    function likePost(index) {
+      if (!posts[index].likes) posts[index].likes = 0;
+      posts[index].likes += 1;
+      localStorage.setItem("posts", JSON.stringify(posts));
+      document.getElementById(`like-count-${index}`).textContent = posts[index].likes;
+    }
+    
+    function commentPost(index) {
+      const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+      if (!currentUser) {
+        alert("Please log in first");
+        return;
+      }
+      
+      const commentText = prompt("Add a comment:");
+      if (commentText) {
+        if (!posts[index].comments) posts[index].comments = [];
+        posts[index].comments.push({ 
+          user: currentUser.FirstName + " " + currentUser.SecondName, 
+          text: commentText 
+        });
+        localStorage.setItem("posts", JSON.stringify(posts));
+        renderPosts();
+      }
+    }
+    
+    function deletePost(index) {
+      if (confirm("Are you sure you want to delete this post?")) {
+        posts.splice(index, 1);
+        localStorage.setItem("posts", JSON.stringify(posts));
+        renderPosts();
+      }
+    }
+    
+    function editPost(index) {
+      const newText = prompt("Edit your post:", posts[index].text);
+      if (newText !== null && newText.trim() !== "") {
+        posts[index].text = newText;
+        localStorage.setItem("posts", JSON.stringify(posts));
+        renderPosts();
+      }
+    }
+  </script>
+</body>
+</html>
